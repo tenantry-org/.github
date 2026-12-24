@@ -31,5 +31,6 @@ builder.Services.AddDbContext<AppDbContext>(options => options
 - **One call per DbContext.** `UseTenantry()` isolates any DbContext, pooled or not, including pooled contexts with a database per tenant.
 - **Fails closed.** With no tenant, queries return no rows. Writes to another tenant's data are rejected before they are saved, and the stored tenant id is part of every `UPDATE` and `DELETE`.
 - **Beyond HTTP.** Workers, console apps and desktop apps get the same isolation inside tenant scopes, and `Tenantry.Core` depends on nothing but the DI abstractions.
+- **Metrics by tenant.** `TagRequestMetrics` adds the tenant to ASP.NET Core's own request metrics.
 
-Tenantry is open source under Apache 2.0. [Tenantry Pro](https://tenantry.dev/pro) adds provisioning, schema per tenant, migrations across every tenant database, tenant context in Hangfire, MassTransit, Quartz.NET and Rebus, and audit logging, health checks and per-tenant metrics.
+Tenantry is open source under Apache 2.0. [Tenantry Pro](https://tenantry.dev/pro) adds provisioning, schema per tenant, migrations across every tenant database, tenant context in Hangfire, MassTransit, Quartz.NET and Rebus, and audit logging and health checks.
